@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; padding: 20px; line-height: 1.8; }
+        .app-container { max-width: 850px; margin: auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .dropdown { padding: 5px; border: 2px solid #e67e22; border-radius: 4px; font-weight: bold; }
+        .btn-check { margin-top: 20px; padding: 12px 25px; background: #d35400; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <h2>Migration Narrative: Australian Professional Integration</h2>
+    <div id="para-container"></div>
+    <button class="btn-check" onclick="checkAll()">Analyze Migration Narrative</button>
+    <div id="result" style="margin-top: 20px; font-weight: bold;"></div>
+</div>
+
+<script>
+const narratives = [
+    {
+        title: "1. Visa Strategy & Career Vision",
+        text: "My transition to the Australian healthcare sector is a carefully orchestrated professional objective. [1] I navigate the visa and sponsorship requirements, I remain focused on the long-term contribution I can make to the Australian nursing workforce. [2] I understand the stringent registration standards of AHPRA, I am proactively aligning my credentials. [3] the procedural complexities of international migration, I am fully committed to the rigorous compliance required for licensure. [4] this strategic approach, I ensure a seamless transition into clinical practice. [5] I aim to integrate rapidly and provide high-value service to Australian patients.",
+        options: [["Insofar as", "Finally"], ["Whereby", "Because"], ["Notwithstanding", "However"], ["By virtue of", "Therefore"], ["Concurrently", "Additionally"]],
+        ans: [0, 0, 0, 0, 1]
+    },
+    {
+        title: "2. Clinical Competence & Migration",
+        text: "Professional migration necessitates a commitment to maintaining global standards of clinical excellence. [1] I prepare for the Australian clinical environment, I emphasize the cultural and technical adaptability required. [2] I translate my previous experience, I illustrate how it translates directly to Australian nursing care standards. [3] the differences in healthcare infrastructure, I am prepared to adopt new operational protocols immediately. [4] my diverse clinical background, I bring a unique perspective to acute care settings. [5] I seek to advance my nursing expertise within the Australian framework.",
+        options: [["Insofar as", "While"], ["Whereby", "Similarly"], ["Notwithstanding", "Insofar as"], ["By virtue of", "Additionally"], ["Concurrently", "Finally"]],
+        ans: [1, 0, 0, 0, 1]
+    },
+    {
+        title: "3. Commitment to Quality & Value",
+        text: "I am dedicated to upholding the values of the Australian public health system. [1] I secure sponsorship, I am aware of the responsibility to maintain high performance benchmarks. [2] I engage with the local community, I foster a patient-centered approach that prioritizes empathetic care. [3] the challenges of adapting to a new social environment, I maintain an unwavering commitment to professional productivity. [4] this integration, I provide lasting value to my healthcare facility. [5] I plan to contribute to the long-term sustainability of the nursing workforce.",
+        options: [["Insofar as", "Finally"], ["Whereby", "Additionally"], ["Notwithstanding", "However"], ["By virtue of", "Concurrently"], ["Concurrently", "Finally"]],
+        ans: [0, 0, 0, 0, 1]
+    }
+];
+
+function render() {
+    let html = "";
+    narratives.forEach((n, i) => {
+        html += `<h3>${n.title}</h3><p>${n.text.replace(/\[\d\]/g, (match) => {
+            let idx = parseInt(match[1]) - 1;
+            let opts = n.options[idx].map((o, optIdx) => `<option value="${optIdx}">${o}</option>`).join('');
+            return `<select id="s${i}_${idx}" class="dropdown"><option>Select...</option>${opts}</select>`;
+        })}</p>`;
+    });
+    document.getElementById('para-container').innerHTML = html;
+}
+
+function checkAll() {
+    let total = 0;
+    narratives.forEach((n, i) => {
+        n.options.forEach((_, idx) => {
+            if(document.getElementById(`s${i}_${idx}`).value == n.ans[idx]) total++;
+        });
+    });
+    document.getElementById('result').innerText = `Your Score: ${total}/15. ${total === 15 ? "Visa and Migration Narrative Mastered." : "Review your logic: Australian migration requires showing that you are a high-value, compliant, and resilient professional."}`;
+}
+render();
+</script>
+</body>
+</html>
